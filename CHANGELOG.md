@@ -1,6 +1,11 @@
 # Ember Flexberry Designer Changelog
 All notable changes to this project will be documented in this file.
 
+## [1.1.2-beta.18] - 2026-12-07
+
+### Fixed
+* Fixed update str props logic.
+
 ## [1.1.2-beta.17] - 2026-11-19
 
 ### Added

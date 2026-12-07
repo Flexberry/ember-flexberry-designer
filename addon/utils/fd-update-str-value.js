@@ -19,14 +19,14 @@ let updateName = function(classObject) {
   Update Attributes.
 */
 let updateAttributes = function(classObject, store) {
+  const attributes = classObject.get('attributes');
+  const copyAttributes = attributes.slice();
+  copyAttributes.forEach((attr) => attr.deleteRecord());
+
   const attributesStr = classObject.get('attributesStr');
   if (isNone(attributesStr) || isBlank(attributesStr.trim())) {
     return;
   }
-
-  const attributes = classObject.get('attributes');
-  const copyAttributes = attributes.slice();
-  copyAttributes.forEach((attr) => attr.deleteRecord());
 
   let regexStr;
   if (classObject.get('stereotype') === '«enumeration»') {
@@ -77,16 +77,16 @@ let updateAttributes = function(classObject, store) {
   Update Methods.
 */
 let updateMethods = function(classObject, store) {
-  const methodsStr = classObject.get('methodsStr');
-  if (isNone(methodsStr) || isBlank(methodsStr.trim())) {
-    return;
-  }
-
   const methods = classObject.get('methods');
   const copyMethods = methods.slice();
   copyMethods.map((delMethod) => {
     delMethod.deleteRecord();
   });
+
+  const methodsStr = classObject.get('methodsStr');
+  if (isNone(methodsStr) || isBlank(methodsStr.trim())) {
+    return;
+  }
 
   const regexStr = /([/]?)([+\-#]?)([\wа-я]+)(<([\wа-я:,;]+)>)?\((.+)?\)(\s*:\s*([\wа-я]+))?/i;
   const methodsStrArray = methodsStr.split('\n');
