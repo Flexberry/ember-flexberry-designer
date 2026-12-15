@@ -1,6 +1,9 @@
 <div class="ui equal width grid fd-table">
   {{#if toolbarVisible}}
     <div class="row">
+      {{#if checkboxInRow}}
+        <div class="column fd-table-checkbox"></div>
+      {{/if}}
       <div class="sixteen wide column buttons-row">
         <button class="ui primary basic button table-btn {{if (or readonly readonlyButton) "disabled"}}" {{action "createValue"}}>
           <i class="icon-guideline-plus icon"></i>{{t buttonCaption.createBtn}}
@@ -13,6 +16,9 @@
   {{/if}}
 
   <div class="row">
+    {{#if checkboxInRow}}
+      <div class="column fd-table-checkbox"></div>
+    {{/if}}
     {{#each tableView as |tableView|}}
       <div class="column light-text fd-table-header">
         {{t tableView.columnCaption}}
