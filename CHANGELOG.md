@@ -1,6 +1,11 @@
 # Ember Flexberry Designer Changelog
 All notable changes to this project will be documented in this file.
 
+## [1.1.2-beta.19] - 2026-12-15
+
+### Fixed
+* Fixed attribute table styles.
+
 ## [1.1.2-beta.18] - 2026-12-07
 
 ### Fixed
